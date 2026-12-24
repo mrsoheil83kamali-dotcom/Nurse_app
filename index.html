@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N.L.Q | دستیار پرستار</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f7;--card:#fff;--ink:#10263d;--mute:#5b7088;--line:#d5e0ea;--acc:#0f766e;--bad:#c62f45;--warn:#a96500;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#081421;--card:#102235;--ink:#e8f1fa;--mute:#93a9c0;--line:#203a54;--acc:#14897e;--bad:#ff6b81;--warn:#ffb648}}
+body.v{--acc:#3566c0}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,sans-serif}
+main{max-width:480px;margin:auto}
+header{background:#0b1f33;color:#fff;border-radius:20px;padding:16px 18px 6px;margin-bottom:12px}
+h1{font-size:22px;margin:0}header p{margin:0;color:#9fc4d8;font-size:13px}
+header svg{width:100%;height:36px;direction:ltr}
+#nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+button{flex:1;font:600 13px Vazirmatn,Tahoma,sans-serif;padding:11px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.on,.go{background:var(--acc);border-color:var(--acc);color:#fff}
+.go{width:100%;margin-top:12px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h2{font-size:15px;margin:16px 0 6px;color:var(--mute)}
+label{font-size:12.5px;color:var(--mute)}
+input,select{width:100%;padding:10px;font:600 16px Vazirmatn,Tahoma,sans-serif;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input{direction:ltr;text-align:center}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc)}
+.out,.item{margin-top:10px;padding:12px 14px;background:var(--card);border-radius:14px;border-right:5px solid var(--acc);white-space:pre-line}
+.item.bad{border-color:var(--bad)}.item.warn{border-color:var(--warn)}.item.bad b{color:var(--bad)}
+.out:empty,.hide{display:none}
+.scale{direction:ltr;position:relative;height:10px;margin:8px 0;border-radius:9px;background:linear-gradient(90deg,#d9534f,#e8b34a 30%,#3a9d78 42% 58%,#e8b34a 70%,#7b5ec7)}
+.scale i{position:absolute;top:-5px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:var(--ink)}
+small{display:block;color:var(--mute);margin-top:14px}
+
+body{background:radial-gradient(circle at 100% 0,#14b8a640,transparent 45%),radial-gradient(circle at 0 60%,#6366f130,transparent 45%),var(--bg);min-height:100vh}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1f33,#0f4c5c,#312e81,#0b1f33);background-size:300% 300%;animation:flow 10s ease infinite;box-shadow:0 12px 30px #0b1f3340}
+.brand{font-weight:800;font-size:34px;letter-spacing:4px;text-align:left;background:linear-gradient(90deg,#4fe0b5,#8ec5ff,#c4b5fd,#4fe0b5);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+header path{stroke-dasharray:90 30;animation:beat 2.4s linear infinite;filter:drop-shadow(0 0 4px #4fe0b5)}
+button{transition:transform .15s,box-shadow .25s,background .25s}
+button:active{transform:scale(.94)}
+button.on,.go{background:linear-gradient(135deg,var(--acc),#4f46e5);box-shadow:0 6px 18px #4f46e555}
+input,select{transition:box-shadow .2s,border-color .2s}
+input:focus{box-shadow:0 0 0 4px #14b8a633}
+section:not(.hide),.out:not(:empty),.item{animation:rise .4s ease both}
+.item{box-shadow:0 6px 18px #10263d14}
+.item:nth-child(2){animation-delay:.08s}.item:nth-child(3){animation-delay:.16s}.item:nth-child(n+4){animation-delay:.24s}
+.item.bad{animation:rise .4s ease both,pulse 1.6s ease 3}
+footer{text-align:center;margin:18px 0 8px;font-size:12.5px;color:var(--mute)}
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes beat{to{stroke-dashoffset:-120}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 5px #c62f4540}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+summary{font-weight:800;cursor:pointer}
+.row{display:block;width:100%;margin-top:8px;font-size:15px;padding:14px;text-align:right}.back{width:auto;padding:8px 18px;color:var(--acc)}
+
+html{background:var(--bg)}
+body{background:transparent;isolation:isolate}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(70px);opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:#14b8a6;top:-80px;right:-100px}
+.bg i:nth-child(2){background:#6366f1;top:40%;left:-160px;animation-delay:-6s}
+.bg i:nth-child(3){background:#f43f5e;bottom:-140px;right:-60px;opacity:.22;animation-delay:-11s}
+.bg b{position:absolute;bottom:-40px;color:var(--acc);opacity:.18;font:800 26px sans-serif;animation:float 22s linear infinite}
+.bg svg{position:absolute;bottom:12%;left:0;width:200%;height:90px;opacity:.16;animation:slide 12s linear infinite}
+#nav{gap:8px}
+#nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;padding:10px 2px;border-radius:18px}
+#nav button span{font-size:23px;line-height:1.4}
+#nav button.on{transform:translateY(-3px)}
+#nav button,.item,.out,.row,summary+.item,input,select{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#nav button:not(.on),.item,.out,.row:not(.on),input,select{background:color-mix(in srgb,var(--card) 72%,transparent);border-top-color:#ffffff55;border-left-color:#ffffff33}
+header{border:1px solid #ffffff26;border-radius:26px}
+.go{padding:15px;border-radius:16px;letter-spacing:.3px}
+h2{border-right:4px solid var(--acc);padding-right:10px}
+@keyframes drift{to{transform:translate(60px,90px) scale(1.25)}}
+@keyframes float{to{transform:translateY(-110vh) rotate(180deg)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.bg *{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 800 90" preserveAspectRatio="none"><path d="M0 60 l30 0 l8-8 8 8 h14 l7 9 9-55 9 68 8-22 h22 q14-22 28 0 h57 l30 0 l8-8 8 8 h14 l7 9 9-55 9 68 8-22 h22 q14-22 28 0 h57 l30 0 l8-8 8 8 h14 l7 9 9-55 9 68 8-22 h22 q14-22 28 0 h57 l30 0 l8-8 8 8 h14 l7 9 9-55 9 68 8-22 h22 q14-22 28 0 h57 " fill="none" stroke="#14b8a6" stroke-width="2.5"/></svg><b style="left:8%;animation-delay:-0s">✚</b><b style="left:27%;animation-delay:-9s">♥</b><b style="left:52%;animation-delay:-4s">✚</b><b style="left:73%;animation-delay:-15s">♥</b><b style="left:90%;animation-delay:-7s">✚</b></div>
+<main>
+<header><div class="brand" dir="ltr">N.L.Q</div><h1>دستیار پرستار</h1><p>ابزار بالینی کنار تخت، از ربات N.L.Q</p><svg viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22H80l8-6 8 6h16l6 8 8-28 8 32 7-12h20q10-14 20 0H300" fill="none" stroke="#4fe0b5" stroke-width="2"/></svg></header>
+<nav id="nav"><button class="on" data-p="lab"><span aria-hidden="true">🧪</span>آزمایش‌ها</button><button data-p="gas"><span aria-hidden="true">🩸</span>گاز خون</button><button data-p="dose"><span aria-hidden="true">💊</span>دوز دارو</button><button data-p="drip"><span aria-hidden="true">💧</span>سرم</button><button data-p="inf"><span aria-hidden="true">💉</span>انفوزیون</button><button data-p="bmi"><span aria-hidden="true">⚖️</span>BMI</button><button data-p="gcs"><span aria-hidden="true">🧠</span>GCS</button><button data-p="dis"><span aria-hidden="true">📚</span>بیماری‌ها</button><button data-p="ecg"><span aria-hidden="true">🫀</span>نوار قلب</button></nav>
+
+<section id="lab"><p>هر موردی را که دارید پر کنید؛ بقیه را خالی بگذارید. محدوده‌ها برای بزرگسالان است.</p><div id="labs"></div><button class="go" id="blab">تحلیل نتایج</button><button class="go" id="clr">پاک کردن</button><div id="res" aria-live="polite"></div></section>
+<section id="bmi" class="hide"><div class="grid"><label>وزن (kg)<input id="bw"></label><label>قد (cm)<input id="bh"></label></div><button class="go" id="bbmi">محاسبه BMI</button></section>
+<section id="gcs" class="hide"><label>باز کردن چشم<select id="ge"><option value="">انتخاب کنید</option><option value="4">4 - خودبه‌خود</option><option value="3">3 - با صدا</option><option value="2">2 - با درد</option><option value="1">1 - بدون پاسخ</option></select></label><label>پاسخ کلامی<select id="gv"><option value="">انتخاب کنید</option><option value="5">5 - آگاه</option><option value="4">4 - گیج</option><option value="3">3 - کلمات نامربوط</option><option value="2">2 - صداهای نامفهوم</option><option value="1">1 - بدون پاسخ</option></select></label><label>پاسخ حرکتی<select id="gm"><option value="">انتخاب کنید</option><option value="6">6 - اجرای دستور</option><option value="5">5 - لوکالیزه کردن درد</option><option value="4">4 - عقب کشیدن</option><option value="3">3 - فلکسیون غیرطبیعی</option><option value="2">2 - اکستانسیون</option><option value="1">1 - بدون پاسخ</option></select></label><button class="go" id="bgcs">محاسبه GCS</button></section>
+
+<section id="gas" class="hide">
+<div class="seg" id="type"><button class="on" data-t="a">ABG شریانی</button><button data-t="v">VBG وریدی</button></div>
+<div class="grid">
+<label>pH<input id="ph"></label><label>PCO₂ (mmHg)<input id="co"></label>
+<label>HCO₃ (mEq/L)<input id="hc"></label><label id="o2box">PaO₂ (اختیاری)<input id="o2"></label>
+<label>Na (اختیاری)<input id="na"></label><label>Cl (اختیاری)<input id="cl"></label>
+</div>
+<button class="go" id="bgas">تفسیر کن</button>
+</section>
+
+<section id="dose" class="hide">
+<div class="grid">
+<label>وزن (kg)<input id="w"></label><label>دستور (mg/kg در هر نوبت)<input id="d"></label>
+<label>موجودی دارو (mg)<input id="am"></label><label>در حجم (mL)<input id="vol"></label>
+</div>
+<button class="go" id="bdose">محاسبه کن</button>
+</section>
+
+<section id="drip" class="hide">
+<div class="grid">
+<label>حجم سرم (mL)<input id="sv"></label><label>مدت (ساعت)<input id="sh"></label>
+<label>ضریب قطره (gtt/mL)<input id="sf" value="20"></label>
+</div>
+<button class="go" id="bdrip">محاسبه کن</button>
+</section>
+
+<section id="inf" class="hide">
+<div class="grid">
+<label>وزن (kg)<input id="iw"></label><label>دستور (mcg/kg/min)<input id="id"></label>
+<label>دارو در محلول (mg)<input id="im"></label><label>حجم محلول (mL)<input id="iv"></label>
+</div>
+<button class="go" id="binf">محاسبه کن</button>
+</section>
+
+<section id="dis" class="hide"><div id="dl"></div></section>
+<section id="ecg" class="hide"><p>از هر گروه نزدیک‌ترین نوار را انتخاب کنید و تحلیل را بزنید. نوارها شبیه‌سازی‌شده‌اند.</p><div id="pick"></div><button class="go" id="bec">تحلیل نوار قلب</button><div id="er" aria-live="polite"></div><h2>نمونه نوارها</h2><div id="el"></div></section>
+<div class="out" id="out" aria-live="polite"></div>
+<small>ابزار کمکی آموزشی است و جای قضاوت بالینی، دستور پزشک و پروتکل بیمارستان را نمی‌گیرد. داروهای پرخطر را با همکار دوباره‌چک کنید.</small>
+<footer>تمام بخش‌های این برنامه متعلق به ربات <b dir="ltr">N.L.Q</b> است.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), out=$('out');
+const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand()}
+document.querySelectorAll('input:not([type=search])').forEach(i=>i.inputMode='decimal');
+const num=id=>{const s=$(id).value.trim().replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫\/]/,'.');return s===''?NaN:Number(s)};
+const f=n=>(+n.toFixed(2)).toLocaleString('fa-IR');
+const show=t=>{out.textContent=t};
+const need=(...ids)=>{const v=ids.map(num);if(v.every(x=>x>0&&isFinite(x)))return v;show('همه‌ی خانه‌های لازم را با عدد بزرگ‌تر از صفر پر کنید.')};
+let venous=false;
+function pick(box,b){box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));show('')}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick($('nav'),b);['lab','gas','dose','drip','inf','bmi','gcs','dis','ecg'].forEach(p=>$(p).classList.toggle('hide',p!==b.dataset.p))};
+$('type').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick($('type'),b);venous=b.dataset.t==='v';document.body.classList.toggle('v',venous);$('o2box').classList.toggle('hide',venous)};
+document.querySelector('main').addEventListener('input',()=>show(''));
+
+$('bgas').onclick=()=>{
+ const v=need('ph','co','hc');if(!v)return;const[ph,co,hc]=v;
+ if(ph<6.5||ph>8||co<5||co>200||hc<2||hc>70)return show('یکی از عددها خارج از محدوده‌ی ممکن است. دوباره بررسی کنید.');
+ const R=venous?{p:[7.31,7.41],c:[41,51],h:[23,29]}:{p:[7.35,7.45],c:[35,45],h:[22,26]};
+ const ac=ph<R.p[0], al=ph>R.p[1], ch=co>R.c[1], cl=co<R.c[0], hh=hc>R.h[1], hl=hc<R.h[0];
+ let t=[], prim='';
+ if(ac){t.push('اسیدمی');if(ch&&hl){t.push('اسیدوز مختلط تنفسی و متابولیک')}else if(ch){prim='ra';t.push('اسیدوز تنفسی')}else if(hl){prim='ma';t.push('اسیدوز متابولیک')}else t.push('علت با این اعداد مشخص نیست؛ نمونه را بررسی کنید')}
+ else if(al){t.push('آلکالمی');if(cl&&hh){t.push('آلکالوز مختلط تنفسی و متابولیک')}else if(cl){prim='rk';t.push('آلکالوز تنفسی')}else if(hh){prim='mk';t.push('آلکالوز متابولیک')}else t.push('علت با این اعداد مشخص نیست؛ نمونه را بررسی کنید')}
+ else if((ch&&hh)||(cl&&hl))t.push('pH طبیعی با PCO₂ و HCO₃ غیرطبیعی: اختلال جبران‌شده یا مختلط');
+ else if(ch||cl||hh||hl)t.push('pH طبیعی ولی یک شاخص غیرطبیعی است؛ با وضعیت بیمار و آزمایش تکراری تطبیق دهید');
+ else t.push('گاز خون از نظر اسید و باز در محدوده‌ی طبیعی است');
+ if(!venous){
+  const range=(x,e)=>x<e-2?-1:x>e+2?1:0;
+  if(prim==='ma'){const e=1.5*hc+8,r=range(co,e);t.push('PCO₂ مورد انتظار (فرمول وینتر): '+f(e-2)+' تا '+f(e+2));t.push(r>0?'همراه اسیدوز تنفسی':r<0?'همراه آلکالوز تنفسی':'جبران تنفسی مناسب')}
+  if(prim==='mk'){const e=.7*(hc-24)+40,r=range(co,e);t.push(r>0?'همراه اسیدوز تنفسی':r<0?'همراه آلکالوز تنفسی':'جبران تنفسی مناسب')}
+  if(prim==='ra'){const d=(co-40)/10;t.push('HCO₃ مورد انتظار: حاد حدود '+f(24+d)+'، مزمن حدود '+f(24+3.5*d))}
+  if(prim==='rk'){const d=(40-co)/10;t.push('HCO₃ مورد انتظار: حاد حدود '+f(24-2*d)+'، مزمن حدود '+f(24-4.5*d))}
+ }else t.push('VBG برای ارزیابی اکسیژناسیون مناسب نیست؛ در بیمار ناپایدار ABG بگیرید.');
+ const na=num('na'),c=num('cl');
+ if(na>0&&c>0){const g=na-c-hc;t.push('شکاف آنیونی: '+f(g)+(g>12?' (افزایش‌یافته)':' (افزایش ندارد)'))}
+ const o=num('o2');
+ if(!venous&&o>0)t.push('اکسیژناسیون: '+(o<40?'هیپوکسمی شدید':o<60?'هیپوکسمی متوسط':o<80?'هیپوکسمی خفیف':o<=100?'طبیعی':'بالاتر از طبیعی'));
+ const pos=Math.min(100,Math.max(0,(ph-6.9)*100));
+ const mid=venous?' (محدوده‌ی وریدی)':'';
+ out.innerHTML='<b>pH '+f(ph)+mid+'</b><div class="scale"><i style="left:'+pos+'%"></i></div>';
+ out.append(t.join('\n'));
+};
+$('bdose').onclick=()=>{const v=need('w','d','am','vol');if(!v)return;const[w,d,a,vol]=v,mg=w*d;show('دوز هر نوبت: '+f(mg)+' mg\nحجم کشیدنی: '+f(mg/a*vol)+' mL\nحداکثر دوز مجاز همان دارو را کنترل کنید.')};
+$('bdrip').onclick=()=>{const v=need('sv','sh','sf');if(!v)return;const[s,h,g]=v;show('سرعت پمپ: '+f(s/h)+' mL/h\nتعداد قطره: '+f(Math.round(s*g/(h*60)))+' قطره در دقیقه')};
+$('binf').onclick=()=>{const v=need('iw','id','im','iv');if(!v)return;const[w,d,m,vol]=v,c=m*1000/vol;show('غلظت محلول: '+f(c)+' mcg/mL\nسرعت پمپ: '+f(d*w*60/c)+' mL/h')};
+
+// key, label, low, high, critical low, critical high, low hint, high hint
+const G={'الکترولیت‌ها':[['sna','سدیم',135,145,120,160,'وضعیت مایعات و سطح هوشیاری را بررسی کنید','کم‌آبی را بررسی کنید'],['k','پتاسیم',3.5,5,2.5,6,'نوار قلب؛ دیورتیک، اسهال و استفراغ','نوار قلب؛ همولیز نمونه، کلیه و داروها'],['ca','کلسیم',8.5,10.5,6.5,13,'تتانی و نوار قلب','هیدراتاسیون و علت زمینه‌ای'],['mg','منیزیم',1.7,2.4,1,4.7,'خطر آریتمی','رفلکس‌ها و تنفس']],
+'خون و انعقاد':[['hb','Hb (g/dL)',12,17,7,20,'کم‌خونی یا خون‌ریزی','کم‌آبی یا پلی‌سیتمی'],['wbc','WBC (هزار)',4,11,2,30,'خطر عفونت','عفونت یا التهاب'],['plt','پلاکت (هزار)',150,450,50,1000,'خطر خون‌ریزی','التهاب یا خطر لخته'],['mcv','MCV',80,100,0,999,'میکروسیتیک؛ فقر آهن را بررسی کنید','ماکروسیتیک؛ B12 و فولات'],['inr','INR',0.8,1.2,0,4.5,'','خطر خون‌ریزی؛ وارفارین و کبد'],['ptt','PTT (ثانیه)',25,35,0,100,'','هپارین یا اختلال انعقاد']],
+'کلیه، قند و آلبومین':[['bun','BUN',7,20,0,100,'','کم‌آبی، کلیه یا خون‌ریزی گوارشی'],['cr','کراتینین',0.6,1.3,0,4,'','اختلال کار کلیه؛ برون‌ده ادرار'],['glu','قند خون (mg/dL)',70,140,54,400,'هیپوگلیسمی؛ طبق پروتکل فوراً درمان کنید','کتون و علائم کم‌آبی؛ ناشتا بودن را در نظر بگیرید'],['alb','آلبومین',3.5,5,1.5,99,'تغذیه، کبد و کلیه','کم‌آبی']],
+'گاز خون شریانی':[['lph','pH',7.35,7.45,7.2,7.6,'اسیدمی','آلکالمی'],['lco','PCO₂',35,45,20,70,'هیپرونتیلاسیون','احتباس CO₂؛ تنفس را بررسی کنید'],['lhc','HCO₃',22,26,10,40,'به نفع اسیدوز متابولیک','به نفع آلکالوز متابولیک']]};
+for(const[t,rows]of Object.entries(G))$('labs').insertAdjacentHTML('beforeend','<h2>'+t+'</h2><div class="grid">'+rows.map(r=>`<label>${r[1]}<input id="${r[0]}" inputmode="decimal"></label>`).join('')+'</div>');
+const card=(title,text,cls='')=>{const d=document.createElement('div');d.className='item '+cls;const b=document.createElement('b');b.textContent=title;d.append(b,'\n'+text);return d};
+$('blab').onclick=()=>{
+ const v={},items=[],res=$('res');res.textContent='';
+ const rows=Object.values(G).flat();
+ const wrong=rows.filter(r=>$(r[0]).value.trim()&&!(num(r[0])>0));
+ if(wrong.length)return res.append(card('عدد نامعتبر',wrong.map(r=>r[1]).join('، '),'warn'));
+ rows.forEach(r=>{const x=num(r[0]);if(!(x>0))return;const[id,name,lo,hi,cl,ch,hl,hh]=r;v[id]=x;
+  const d=x<lo?-1:x>hi?1:0,crit=x<cl||x>ch;
+  items.push([crit?2:d?1:0,card(name+': '+f(x)+' — '+(crit?'بحرانی ':'')+(d<0?'پایین':d>0?'بالا':'طبیعی'),(d<0?hl:d>0?hh:'')+(crit?'\nفوراً به پزشک اطلاع دهید.':''),crit?'bad':d?'warn':'')])});
+ if(!items.length)return res.append(card('چیزی وارد نشده','دست‌کم یک مورد را پر کنید.','warn'));
+ const s=[],{na,k,ca,alb,glu,bun,cr,hb,mcv,plt,inr,wbc,lph:ph,lco:co,lhc:hc}=v;
+ if(k>5&&cr>1.3)s.push('پتاسیم بالا همراه کراتینین بالا: احتمال اختلال کلیه؛ نوار قلب فوری.');
+ if(k>5&&ph<7.35)s.push('اسیدمی می‌تواند در بالا رفتن پتاسیم نقش داشته باشد.');
+ if(k<3.5&&v.mg<1.7)s.push('پتاسیم و منیزیم هر دو پایین‌اند؛ اصلاح منیزیم را هم پیگیری کنید.');
+ if(bun&&cr&&bun/cr>20&&bun>20)s.push('نسبت BUN به کراتینین بالاست: کم‌آبی یا خون‌ریزی گوارشی را بررسی کنید.');
+ if(hb<12&&mcv<80)s.push('کم‌خونی میکروسیتیک: فقر آهن محتمل است.');
+ if(plt<150&&inr>1.2)s.push('پلاکت پایین و INR بالا: خطر خون‌ریزی.');
+ if(wbc>11&&ph<7.35&&hc<22)s.push('WBC بالا همراه اسیدوز متابولیک: سپسیس را بررسی کنید.');
+ if(glu>250&&ph<7.35&&hc<18)s.push('الگو با کتواسیدوز دیابتی سازگار است؛ کتون را بررسی کنید.');
+ if(ca&&alb&&alb<4)s.push('کلسیم اصلاح‌شده با آلبومین: '+f(ca+.8*(4-alb)));
+ if(na&&glu>100)s.push('سدیم اصلاح‌شده با قند: '+f(na+1.6*(glu-100)/100));
+ if(ph&&co&&hc){const a=ph<7.35,l=ph>7.45;s.push('گاز خون: '+(a?(co>45&&hc<22?'اسیدوز مختلط':co>45?'اسیدوز تنفسی':hc<22?'اسیدوز متابولیک':'اسیدمی نامشخص'):l?(co<35&&hc>26?'آلکالوز مختلط':co<35?'آلکالوز تنفسی':hc>26?'آلکالوز متابولیک':'آلکالمی نامشخص'):(co<35||co>45||hc<22||hc>26)?'pH طبیعی؛ احتمال جبران یا اختلال مختلط':'طبیعی'))}
+ const n=items.filter(i=>i[0]).length,c=items.filter(i=>i[0]===2).length;
+ res.append(card('جمع‌بندی',f(items.length)+' مورد بررسی شد؛ '+f(n)+' غیرطبیعی، '+f(c)+' بحرانی.\n'+(s.join('\n')||'الگوی ترکیبی تعریف‌شده‌ای پیدا نشد.'),c?'bad':n?'warn':''));
+ items.sort((a,b)=>b[0]-a[0]).forEach(i=>res.append(i[1]));
+ res.scrollIntoView({behavior:'smooth'})};
+$('clr').onclick=()=>{$('labs').querySelectorAll('input').forEach(i=>i.value='');$('res').textContent=''};
+$('labs').addEventListener('input',()=>$('res').textContent='');
+$('bbmi').onclick=()=>{const v=need('bw','bh');if(!v)return;const[w,h]=v;if(h<50||h>250)return show('قد را به سانتی‌متر وارد کنید.');const b=w/(h/100)**2;show('BMI: '+f(b)+'\n'+(b<18.5?'کمبود وزن':b<25?'وزن طبیعی':b<30?'اضافه وزن':'چاقی'))};
+$('bgcs').onclick=()=>{const a=['ge','gv','gm'].map(i=>+$(i).value);if(a.includes(0))return show('هر سه بخش را انتخاب کنید.');const t=a[0]+a[1]+a[2];show('GCS: '+f(t)+' از ۱۵ (E'+a[0]+' V'+a[1]+' M'+a[2]+')\n'+(t<=8?'آسیب شدید؛ راه هوایی را ارزیابی و فوراً اطلاع دهید.':t<=12?'آسیب متوسط':'آسیب خفیف یا طبیعی'))};
+
+// حوزه و فهرست بیماری‌ها
+const C=`تنفس:سینوزیت،فارنژیت،آپنه‌ی خواب،آتلکتازی،پنومونی،سل،آمبولی ریه،ARDS،پنوموتوراکس،سرطان ریه،آسم،COPD،برونشکتازی،سیستیک فیبروزیس
+گوارش:GERD،زخم پپتیک،گاستریت،آپاندیسیت،دیورتیکولیت،IBD،انسداد روده،سرطان‌های گوارشی
+قلب و عروق:آریتمی،آنژین،سکته‌ی قلبی،بیماری عروق کرونر،بیماری دریچه‌ای،کاردیومیوپاتی،اندوکاردیت،پریکاردیت،نارسایی قلبی،ادم ریه،فشار خون بالا،DVT،آنوریسم،بیماری شریان محیطی
+خون:کم‌خونی،تالاسمی،سیکل سل،لوسمی،لنفوم،مولتیپل میلوما،ITP،هموفیلی،DIC
+کبد، صفرا و پانکراس:هپاتیت،سیروز،سنگ صفرا،پانکراتیت
+غدد:دیابت،DKA،کم‌کاری تیروئید،پرکاری تیروئید،بیماری‌های پاراتیروئید،آدیسون،کوشینگ،دیابت بی‌مزه،SIADH
+کلیه و ادراری:UTI،پیلونفریت،گلومرولونفریت،سندرم نفروتیک،نارسایی حاد کلیه،نارسایی مزمن کلیه،سنگ کلیه،سرطان مثانه
+اعصاب:سکته‌ی مغزی،ضربه‌ی سر،آسیب نخاع،مننژیت،تشنج،MS،پارکینسون،آلزایمر،میاستنی گراویس،گیلن باره
+ایمنی و روماتولوژی:آلرژی،آنافیلاکسی،سپسیس،HIV،لوپوس،آرتریت روماتوئید،نقرس،اسکلرودرمی
+عضلانی‌اسکلتی:شکستگی،استئوپروز،استئوآرتریت،استئومیلیت،کمردرد
+پوست:سوختگی،زخم فشاری،پسوریازیس،عفونت پوستی،سرطان پوست
+چشم و گوش:کاتاراکت،گلوکوم،جداشدگی شبکیه،اوتیت،منییر
+تولیدمثل و پستان:سرطان پستان،اندومتریوز،فیبروم،بزرگی خوش‌خیم پروستات،سرطان پروستات`.split('\n').map(l=>{const[n,x]=l.split(':');return[n,x.split('،')]});
+// name|definition|signs|treatment|nursing|danger
+const I={};`سینوزیت|التهاب سینوس‌ها|درد صورت، گرفتگی بینی، ترشح|شست‌وشوی سالین، مسکن، آنتی‌بیوتیک در موارد باکتریایی|مایعات، بخور، آموزش مصرف کامل دارو|تورم دور چشم، سردرد شدید، سفتی گردن
+فارنژیت|التهاب حلق، اغلب ویروسی|گلودرد، تب، درد بلع|درمان علامتی؛ آنتی‌بیوتیک در استرپتوکوک|غرغره‌ی آب‌نمک، مایعات، استراحت|تنگی نفس، آبریزش دهان، ناتوانی در بلع
+آپنه‌ی خواب|قطع مکرر تنفس در خواب|خروپف، خواب‌آلودگی روز، سردرد صبح|کاهش وزن، CPAP|آموزش استفاده از CPAP، پرهیز از آرام‌بخش و الکل|خواب‌آلودگی شدید، افت SpO₂
+آتلکتازی|روی‌هم خوابیدن بخشی از ریه|تنگی نفس، کاهش صدای ریه، تب خفیف|رفع علت، فیزیوتراپی تنفسی|تحرک زودرس، تنفس عمیق، اسپیرومتر تشویقی|هیپوکسی، دیسترس تنفسی
+پنومونی|عفونت بافت ریه|تب، سرفه‌ی خلط‌دار، درد سینه|آنتی‌بیوتیک مناسب، اکسیژن، مایعات|کشت خلط طبق دستور، پایش SpO₂، وضعیت نیمه‌نشسته|گیجی، افت فشار، افت SpO₂
+سل|عفونت مایکوباکتریوم توبرکلوزیس|سرفه‌ی طولانی، تعریق شبانه، کاهش وزن، خلط خونی|رژیم چنددارویی طولانی طبق برنامه‌ی کشوری|ایزوله‌ی هوابرد، ماسک N95، پیگیری مصرف دارو|هموپتیزی، زردی با دارو
+آمبولی ریه|انسداد شریان ریوی با لخته|تنگی نفس ناگهانی، درد سینه، تاکی‌کاردی|ضدانعقاد؛ ترومبولیتیک در موارد ناپایدار|اطلاع فوری، اکسیژن، پایش خون‌ریزی، پا ماساژ داده نشود|افت فشار، سنکوپ، سیانوز
+ARDS|آسیب حاد و منتشر ریه|تنگی نفس شدید، هیپوکسمی مقاوم|درمان علت، تهویه‌ی محافظتی، پوزیشن پرون|مراقبت ونتیلاتور، ساکشن، پیشگیری از زخم فشاری|افت SpO₂ و فشار
+پنوموتوراکس|ورود هوا به فضای جنب|درد ناگهانی، تنگی نفس، کاهش صدای یک طرف|اکسیژن، تخلیه با سوزن یا چست‌تیوب|مراقبت از چست‌باتل، نگه داشتن پایین‌تر از سینه|انحراف نای، افت فشار (فشارنده، اورژانس)
+سرطان ریه|رشد بدخیم در ریه|سرفه‌ی مداوم، خلط خونی، کاهش وزن|جراحی، شیمی‌درمانی، پرتودرمانی، درمان هدفمند|کنترل درد، تغذیه، حمایت روانی|هموپتیزی زیاد، تنگی نفس حاد
+آسم|التهاب و تنگی برگشت‌پذیر راه هوایی|ویز، سرفه، تنگی نفس|برونکودیلاتور، کورتیکواستروئید|وضعیت نشسته، آموزش اسپری، شناسایی محرک|قطع صدای ریه، ناتوانی در صحبت
+COPD|محدودیت پایدار جریان هوا|تنگی نفس، سرفه و خلط مزمن|ترک سیگار، برونکودیلاتور، اکسیژن کنترل‌شده|تنفس لب‌غنچه، وضعیت نشسته، تغذیه|خواب‌آلودگی، سیانوز، احتباس CO₂
+برونشکتازی|گشادی دائمی برونش‌ها|خلط فراوان، عفونت مکرر|آنتی‌بیوتیک، پاک‌سازی راه هوایی|درناژ وضعیتی، مایعات، بهداشت دهان|هموپتیزی، تب
+سیستیک فیبروزیس|اختلال ژنتیکی با ترشحات غلیظ|سرفه‌ی مزمن، عفونت، سوءجذب|پاک‌سازی ریه، آنتی‌بیوتیک، آنزیم پانکراس، تعدیل‌کننده‌های CFTR|فیزیوتراپی، رژیم پرکالری، کنترل عفونت|دیسترس تنفسی، هموپتیزی
+GERD|برگشت اسید معده به مری|سوزش سر دل، ترش کردن|اصلاح سبک زندگی، مهارکننده‌ی پمپ پروتون|بالا بردن سر تخت، وعده‌ی کم‌حجم، نخوابیدن پس از غذا|اختلال بلع، کاهش وزن، خون‌ریزی
+زخم پپتیک|زخم مخاط معده یا دوازدهه|درد اپی‌گاستر، تهوع|درمان هلیکوباکتر، مهار اسید، قطع NSAID|آموزش دارو، پرهیز از سیگار، پایش مدفوع|مدفوع سیاه، استفراغ خونی، شکم سفت
+گاستریت|التهاب مخاط معده|درد، تهوع، بی‌اشتهایی|رفع علت، مهار اسید|رژیم ملایم، پایش مایعات|خون‌ریزی گوارشی
+آپاندیسیت|التهاب آپاندیس|درد دور ناف سپس پایین راست، تب، تهوع|جراحی و آنتی‌بیوتیک|NPO، بدون ملین و گرما، مراقبت زخم|قطع ناگهانی درد، شکم سفت (پارگی)
+دیورتیکولیت|التهاب دیورتیکول روده|درد پایین چپ، تب|استراحت روده، آنتی‌بیوتیک در موارد لازم|پایش درد و دما؛ فیبر پس از بهبود|شکم سفت، خون‌ریزی
+IBD|التهاب مزمن روده (کرون و کولیت)|اسهال، درد شکم، کاهش وزن|ضدالتهاب، سرکوب ایمنی، بیولوژیک، جراحی|جذب و دفع، تغذیه، مراقبت پوست|خون‌ریزی زیاد، اتساع شکم، تب
+انسداد روده|توقف عبور محتویات روده|درد، استفراغ، نفخ، عدم دفع|NPO، NG، مایعات؛ گاهی جراحی|پایش صدای روده، دور شکم و الکترولیت|درد مداوم شدید، تب، شوک
+سرطان‌های گوارشی|تومور بدخیم دستگاه گوارش|کاهش وزن، تغییر اجابت، خون‌ریزی|جراحی، شیمی‌درمانی، پرتودرمانی|تغذیه، مراقبت استوما، حمایت روانی|انسداد، خون‌ریزی
+دیابت|اختلال ترشح یا اثر انسولین|پرنوشی، پرادراری، خستگی|رژیم، ورزش، داروی خوراکی یا انسولین|پایش قند، مراقبت پا، آموزش تزریق|کاهش هوشیاری، بوی استون
+فشار خون بالا|بالا ماندن پایدار فشار|اغلب بی‌علامت|اصلاح سبک زندگی، داروی ضدفشار|اندازه‌گیری درست، پایبندی به دارو|درد سینه، گیجی، اختلال دید
+نارسایی قلبی|ناتوانی قلب در پمپ کافی|تنگی نفس، ادم، خستگی|دیورتیک و داروهای قلبی، محدودیت نمک|وزن روزانه، جذب و دفع، نیمه‌نشسته|خلط صورتی کف‌آلود
+سکته‌ی قلبی|آسیب عضله‌ی قلب از قطع خون|درد فشارنده، تعریق، تهوع|بازگشایی فوری رگ، ضدپلاکت و ضدانعقاد|ECG سریع، مانیتورینگ، استراحت|آریتمی، افت فشار
+سکته‌ی مغزی|قطع خون‌رسانی یا خون‌ریزی مغز|افتادگی صورت، ضعف یک طرف، اختلال تکلم|تصویربرداری فوری؛ درمان بر اساس نوع|ثبت زمان شروع، GCS، ارزیابی بلع|افت GCS، تغییر مردمک`.split('\n').forEach(l=>{const[n,...r]=l.split('|');I[n]=r});
+`آریتمی|اختلال ریتم قلب|تپش، سرگیجه، سنکوپ|داروی ضدآریتمی، شوک یا پیس‌میکر بر اساس نوع|مانیتورینگ، ECG، پایش الکترولیت|بی‌هوشی، افت فشار، VT یا VF
+آنژین|درد سینه از کمبود خون‌رسانی قلب|درد فشارنده با فعالیت|نیترات، ضدپلاکت، رفع عوامل خطر|استراحت، ECG، ارزیابی درد|درد در استراحت یا طولانی
+بیماری عروق کرونر|تنگی رگ‌های قلب با پلاک|آنژین، تنگی نفس|سبک زندگی، دارو، آنژیوپلاستی یا بای‌پس|آموزش عوامل خطر، مراقبت محل کاتتر|درد سینه‌ی پایدار
+بیماری دریچه‌ای|تنگی یا نارسایی دریچه‌ی قلب|تنگی نفس، خستگی، سوفل|دارو، ترمیم یا تعویض دریچه|پایش علائم نارسایی، آموزش ضدانعقاد|سنکوپ، ادم ریه
+کاردیومیوپاتی|بیماری عضله‌ی قلب|تنگی نفس، ادم، تپش|داروهای قلبی، ICD، پیوند|وزن روزانه، تعادل فعالیت و استراحت|سنکوپ، آریتمی
+اندوکاردیت|عفونت لایه‌ی داخلی قلب|تب، سوفل، لکه‌ی پوستی|آنتی‌بیوتیک وریدی طولانی؛ گاهی جراحی|کشت خون پیش از آنتی‌بیوتیک، مراقبت رگ|علائم آمبولی
+پریکاردیت|التهاب پرده‌ی قلب|درد تیز که با نشستن و خم شدن کم می‌شود|ضدالتهاب و درمان علت|وضعیت راحت، سمع صدای مالشی|افت فشار، ورید گردن برجسته (تامپوناد)
+ادم ریه|تجمع مایع در ریه|تنگی نفس شدید، خلط کف‌آلود|اکسیژن، دیورتیک، وازودیلاتور|نشاندن بیمار، پاها آویزان، پایش ادرار|سیانوز، کاهش هوشیاری
+DVT|لخته در ورید عمقی|تورم، درد و گرمی یک پا|ضدانعقاد|پا ماساژ داده نشود، پایش خون‌ریزی|تنگی نفس ناگهانی
+آنوریسم|گشادی غیرطبیعی شریان|اغلب بی‌علامت؛ درد شکم یا کمر|کنترل فشار، جراحی یا استنت|پایش فشار و نبض‌ها|درد ناگهانی شدید و افت فشار
+بیماری شریان محیطی|تنگی شریان اندام‌ها|درد ساق هنگام راه رفتن، سردی پا|ترک سیگار، ورزش، ضدپلاکت، بازسازی رگ|مراقبت پا، بررسی نبض|اندام سرد، رنگ‌پریده و بی‌نبض
+کم‌خونی|کاهش هموگلوبین|خستگی، رنگ‌پریدگی، تپش|رفع علت؛ آهن، ویتامین یا تزریق خون|پایش Hb، آموزش تغذیه|درد سینه، خون‌ریزی
+تالاسمی|اختلال ارثی ساخت هموگلوبین|کم‌خونی، بزرگی طحال|تزریق خون و دفع‌کننده‌ی آهن|مراقبت تزریق، پایش فریتین|واکنش تزریق، نارسایی قلبی
+سیکل سل|گلبول قرمز داسی‌شکل ارثی|بحران درد، کم‌خونی|مایعات، مسکن، هیدروکسی‌اوره|اکسیژن در هیپوکسی، کنترل درد|درد سینه، علائم سکته
+لوسمی|سرطان سلول‌های خون‌ساز|تب، عفونت، کبودی|شیمی‌درمانی، پیوند|ایزوله‌ی محافظتی، پیشگیری از خون‌ریزی|تب در نوتروپنی
+لنفوم|سرطان بافت لنفاوی|غده‌ی بدون درد، تب، تعریق شبانه|شیمی‌درمانی، پرتو، ایمنی‌درمانی|کنترل عفونت، حمایت|تنگی نفس، تب
+مولتیپل میلوما|سرطان پلاسماسل|درد استخوان، کم‌خونی، مشکل کلیه|دارو، پیوند سلول بنیادی|پیشگیری از سقوط و شکستگی، مایعات|هیپرکلسمی، فشار بر نخاع
+ITP|تخریب ایمنی پلاکت‌ها|پتشی، کبودی، خون‌ریزی لثه|کورتون، IVIG|پرهیز از تزریق عضلانی و آسپرین|سردرد شدید، خون‌ریزی زیاد
+هموفیلی|کمبود ارثی فاکتور انعقادی|خون‌ریزی مفصل و عضله|جایگزینی فاکتور|پرهیز از تزریق عضلانی، استراحت و سرما|ضربه به سر
+DIC|انعقاد و خون‌ریزی منتشر|خون‌ریزی از محل‌های متعدد|درمان علت، فرآورده‌ی خونی|پایش خون‌ریزی و آزمایش انعقاد|افت فشار، کاهش ادرار
+هپاتیت|التهاب کبد|زردی، خستگی، تهوع|حمایتی یا ضدویروس بر اساس نوع|احتیاط‌های استاندارد، تغذیه|گیجی، خون‌ریزی
+سیروز|جایگزینی بافت کبد با فیبروز|آسیت، زردی، ادم|رفع علت، دیورتیک، لاکتولوز|دور شکم، وزن روزانه، وضعیت هوشیاری|استفراغ خونی، گیجی
+سنگ صفرا|تشکیل سنگ در کیسه‌ی صفرا|درد بالا راست پس از غذای چرب|مسکن، کوله‌سیستکتومی|رژیم کم‌چرب، مراقبت پس از عمل|تب، زردی
+پانکراتیت|التهاب لوزالمعده|درد شدید اپی‌گاستر که به پشت می‌زند|مایعات، مسکن، تغذیه‌ی مناسب|پایش مایعات، قند و کلسیم|شوک، تنگی نفس
+UTI|عفونت دستگاه ادراری|سوزش، تکرر ادرار|آنتی‌بیوتیک|مایعات، بهداشت، کشت پیش از دارو|تب و درد پهلو
+پیلونفریت|عفونت کلیه|تب، لرز، درد پهلو|آنتی‌بیوتیک، مایعات|پایش علائم حیاتی و ادرار|علائم سپسیس
+گلومرولونفریت|التهاب گلومرول|خون در ادرار، ادم، فشار بالا|درمان علت، کنترل فشار|وزن، جذب و دفع|کاهش شدید ادرار
+سندرم نفروتیک|دفع زیاد پروتئین از ادرار|ادم، ادرار کف‌آلود|کورتون یا درمان علت، دیورتیک|وزن روزانه، مراقبت پوست|لخته، عفونت
+نارسایی حاد کلیه|افت ناگهانی کار کلیه|کاهش ادرار، ادم|رفع علت؛ گاهی دیالیز|جذب و دفع، پایش K|پتاسیم بالا، ادم ریه
+نارسایی مزمن کلیه|افت پیش‌رونده‌ی کار کلیه|ضعف، خارش، ادم|کنترل فشار و قند، دیالیز یا پیوند|مراقبت فیستول، بدون فشارسنج روی آن دست|پتاسیم بالا، قطع لرزش فیستول
+سنگ کلیه|رسوب کریستال در مجاری ادرار|درد شدید پهلو، خون در ادرار|مسکن، مایعات، سنگ‌شکنی|صاف کردن ادرار، پایش درد|تب، قطع ادرار
+سرطان مثانه|تومور مخاط مثانه|خون در ادرار بدون درد|جراحی، داروی داخل مثانه، شیمی‌درمانی|مراقبت سوند و استوما|لخته و احتباس ادرار
+سپسیس|پاسخ نامنظم به عفونت با آسیب عضو|تب یا هیپوترمی، تنفس تند، گیجی|آنتی‌بیوتیک فوری، مایعات، وازوپرسور|کشت پیش از دارو بدون تأخیر، لاکتات، برون‌ده ادرار|افت فشار، لکه‌دار شدن پوست`.split('\n').forEach(l=>{const[n,...r]=l.split('|');I[n]=r});
+function el(tag,cls,text,fn){const e=document.createElement(tag);e.className=cls;e.textContent=text;if(fn)e.onclick=fn;return e}
+function view(cat,name){const box=$('dl');box.textContent='';
+ if(!cat)return C.forEach(c=>box.append(el('button','row',c[0]+' ('+f(c[1].length)+')',()=>view(c))));
+ box.append(el('button','row back','بازگشت',()=>view(name?cat:null)));
+ box.append(el('h2','',name||cat[0]));
+ if(!name)return cat[1].forEach(n=>box.append(el('button','row',n+(I[n]?'':' (به‌زودی)'),()=>view(cat,n))));
+ if(!I[name])return box.append(el('div','item warn','توضیح این بیماری هنوز اضافه نشده است.'));
+ ['توضیح','علائم','درمان','مراقبت پرستاری','علائم خطر'].forEach((t,i)=>{const d=el('div','item'+(i==4?' bad':''),'');d.append(el('b','',t),'\n'+I[name][i]);box.append(d)});
+ window.scrollTo(0,0)}
+view();
+
+const g=(t,c,a,w)=>a*Math.exp(-(((t-c)/w)**2));
+const P=r=>t=>g(t,r,.14,.035);
+const N=(r,tw=.27)=>t=>g(t,r-.025,-.1,.01)+g(t,r,1.1,.014)+g(t,r+.03,-.25,.012)+g(t,r+tw,.28,.06);
+const W=r=>t=>g(t,r,1,.045)+g(t,r+.09,-.45,.045)+g(t,r+.27,-.3,.07);
+const seg=(t,a,b)=>.25*(1+Math.tanh((t-a)/.012))*(1-Math.tanh((t-b)/.025));
+const every=(rr,start=.3)=>{const a=[];for(let x=start,i=0;x<6.2;x+=rr[i++%rr.length])a.push(x);return a};
+const sin=(rr,pr=.16,tw)=>every(rr,.4).flatMap(r=>[P(r-pr),N(r,tw)]);
+const st=(shape)=>every([.8],.4).flatMap(r=>[P(r-.16),t=>g(t,r,1,.014)+g(t,r-.025,-.1,.01)+shape(t-r)]);
+const irr=[.62,.41,.78,.5,.93,.45,.7];
+const af=(k,amp)=>[...every(irr.map(x=>x*k)).map(r=>N(r)),t=>amp*(Math.sin(44*t)+.6*Math.sin(61*t+1))];
+const flut=n=>[t=>.22*(((t*5)%1)-.5)*-1,...every([n*.2]).map(r=>N(r,.2))];
+const vf=a=>[t=>a*(Math.sin(31*t)+.7*Math.sin(19*t+2)+.5*Math.sin(43*t+1))];
+const drop=(prs)=>{const a=[];for(let i=0;i<9;i++){const p=.15+i*.75,pr=prs[i%prs.length];a.push(P(p));if(pr)a.push(N(p+pr))}return a};
+// group: [name, waves, how to recognise]
+const E={'سینوسی':['موج P قبل از هر QRS و ریتم منظم. اقدام: علائم بیمار و علت تغییر سرعت را بررسی کنید.',[['سینوسی طبیعی (۶۰ تا ۱۰۰)',sin([.8]),'P، QRS باریک، فاصله‌ها یکسان'],['تاکی‌کاردی سینوسی',sin([.48],.14,.22),'بالای ۱۰۰؛ تب، درد، کم‌آبی'],['برادی‌کاردی سینوسی',sin([1.35]),'زیر ۶۰؛ علامت‌دار بودن مهم است'],['آریتمی سینوسی',sin([.72,.82,.98,.86]),'فاصله‌ها با تنفس تغییر می‌کند']]],
+'فیبریلاسیون و فلوتر دهلیزی':['اقدام: ECG دوازده‌لیدی، پایش فشار، اطلاع به پزشک؛ خطر لخته.',[['AF با موج ریز',af(1,.035),'بدون P مشخص، فاصله‌ها کاملاً نامنظم'],['AF با پاسخ تند',af(.65,.04),'نامنظم و بالای ۱۰۰'],['AF کند با موج درشت',af(1.5,.08),'نامنظم و زیر ۶۰'],['فلوتر ۲ به ۱',flut(2),'دندان‌اره‌ای، ضربان حدود ۱۵۰'],['فلوتر ۴ به ۱',flut(4),'دندان‌اره‌ای واضح، حدود ۷۵']]],
+'تند و خطرناک':['اقدام: فوراً بیمار و نبض را بررسی و کمک بخواهید. VT بی‌نبض و VF: ‏CPR و دفیبریلاسیون.',[['SVT',every([.33]).map(r=>N(r,.18)),'خیلی تند، منظم، QRS باریک، P نامشخص'],['VT منومورفیک',every([.36]).map(W),'QRS پهن، تند و یک‌شکل'],['تورساد (VT پلی‌مورفیک)',[t=>(.15+.85*Math.abs(Math.sin(1.6*t)))*Math.sin(24*t)],'دامنه دور خط پایه می‌چرخد؛ QT و منیزیم'],['VF درشت',vf(.4),'بی‌نظم، بدون QRS'],['VF ریز',vf(.1),'لرزش کوچک؛ لیدها را هم چک کنید'],['آسیستول',[t=>.01*Math.sin(3*t)],'خط صاف: لید و بیمار را چک کنید؛ CPR، شوک ندارد']]],
+'بلوک و ضربه‌ی زودرس':['اقدام: علائم و فشار را پایش کنید؛ موبیتز ۲ و درجه‌ی ۳ فوری‌اند (آماده‌ی پیس‌میکر).',[['درجه‌ی ۱',sin([.9],.3),'PR بلند و ثابت'],['موبیتز ۱ (ونکباخ)',drop([.17,.26,.34,0]),'PR کم‌کم بلند و یک QRS حذف می‌شود'],['موبیتز ۲',drop([.18,.18,0]),'PR ثابت و حذف ناگهانی QRS'],['درجه‌ی ۳',[...every([.68],.15).map(P),...every([1.55],.55).map(W)],'P و QRS مستقل از هم'],['PVC',[...[.4,1.2,2.8,3.6,4.4,5.2].flatMap(r=>[P(r-.16),N(r)]),W(1.75)],'یک ضربه‌ی پهن و زودرس']]],
+'تغییرات ST':['اقدام: درد سینه را بپرسید، ECG دوازده‌لیدی و فوراً اطلاع دهید. یک نوار تک‌لیدی برای تشخیص سکته کافی نیست.',[['ST بالا، محدب',st(x=>.45*seg(x,.03,.25)+g(x,.2,.3,.07)),'گنبدی؛ مشکوک به STEMI'],['ST بالا، مقعر',st(x=>.25*seg(x,.03,.22)+g(x,.28,.35,.06)),'کاسه‌ای؛ مثلاً پریکاردیت، سکته رد نمی‌شود'],['ST پایین، افقی',st(x=>-.3*seg(x,.04,.22)+g(x,.3,.22,.05)),'مشکوک به ایسکمی'],['ST پایین، شیب‌دار',st(x=>-.45*seg(x,.04,.2)*Math.max(0,x*4)+g(x,.3,-.2,.06)),'ایسکمی، دیگوکسین یا هیپرتروفی']]]};
+function strip(w){let d='',grid='';for(let x=0;x<=600;x+=20)grid+=`M${x} 0V130`;for(let y=10;y<=130;y+=20)grid+=`M0 ${y}H600`;
+ for(let i=0;i<=750;i++){const t=i/125,y=w.reduce((a,f)=>a+f(t),0);d+=(i?'L':'M')+(i*.8).toFixed(1)+' '+(80-45*y).toFixed(1)}
+ return `<svg viewBox="0 0 600 130" style="display:block;width:100%;background:#fff;border-radius:8px;direction:ltr"><path d="${grid}" stroke="#f3c4c9" fill="none"/><path d="${d}" stroke="#111" stroke-width="1.8" fill="none"/></svg>`}
+function ecg(k){const box=$('el');box.textContent='';
+ if(!k)return Object.keys(E).forEach(n=>box.append(el('button','row',n,()=>ecg(n))));
+ const[act,list]=E[k];box.append(el('button','row back','بازگشت',()=>ecg()),el('h2','',k));
+ list.forEach(([n,w,h])=>{const c=el('div','item',''),info=el('div','hide',h+'\n'+act);c.innerHTML=strip(w);c.append(el('b','',n),info);c.onclick=()=>info.classList.toggle('hide');box.append(c)})}
+ecg();
+
+const nar=sin([.8]),flat=[t=>.01*Math.sin(3*t)],Q={
+rg:['نظم ریتم',[['منظم',nar],['کاملاً نامنظم',af(1,0)],['نامنظم الگودار',drop([.17,.26,.34,0])]]],
+rt:['سرعت',[['کند (زیر ۶۰)',sin([1.35])],['طبیعی (۶۰ تا ۱۰۰)',nar],['تند (۱۰۱ تا ۱۵۰)',sin([.48],.14,.22)],['خیلی تند (بالای ۱۵۰)',every([.33]).map(r=>N(r,.18))]]],
+p:['موج P',[['طبیعی قبل از هر QRS',nar],['خط پایه‌ی لرزان',af(1,.07)],['دندان‌اره‌ای',flut(4)],['P بیشتر از QRS',drop([.18,.18,0])],['دیده نمی‌شود',every([.8]).map(r=>N(r))]]],
+pr:['فاصله‌ی PR',[['طبیعی',nar],['بلند و ثابت',sin([.9],.3)],['کم‌کم بلند می‌شود',drop([.17,.26,.34,0])],['بی‌ربط به QRS',[...every([.68],.15).map(P),...every([1.55],.55).map(W)]]]],
+q:['QRS',[['باریک',nar],['پهن',every([.8]).map(W)],['بی‌شکل و آشوبناک',vf(.35)],['خط صاف',flat]]],
+st:['قطعه‌ی ST',[['هم‌سطح',nar],['بالا، محدب',E['تغییرات ST'][1][0][1]],['بالا، مقعر',E['تغییرات ST'][1][1][1]],['پایین',E['تغییرات ST'][1][2][1]]]],
+tw:['موج T',[['طبیعی',nar],['بلند و نوک‌تیز',every([.8],.4).flatMap(r=>[P(r-.16),t=>g(t,r,1.1,.014)+g(t,r+.27,.9,.032)])],['معکوس',every([.8],.4).flatMap(r=>[P(r-.16),t=>g(t,r,1.1,.014)+g(t,r+.28,-.35,.055)])],['صاف',every([.8],.4).flatMap(r=>[P(r-.16),t=>g(t,r,1.1,.014)])]]]};
+const sel={};
+for(const[k,[title,opts]]of Object.entries(Q)){const d=el('details','item','');d.append(el('summary','',title));
+ opts.forEach(([n,w],i)=>{const b=el('div','item','');b.innerHTML=strip(w);b.append(n);b.onclick=()=>{sel[k]=sel[k]===i?undefined:i;d.firstChild.textContent=title+(sel[k]===i?' ✓ '+n:'');d.open=false;$('er').textContent=''};d.append(b)});$('pick').append(d)}
+$('bec').onclick=()=>{const{rg,rt,p,pr,q,st,tw}=sel,res=$('er');res.textContent='';
+ if(q===undefined||(q<2&&(rt===undefined||p===undefined)))return res.append(card('اطلاعات کافی نیست','دست‌کم QRS، سرعت و موج P را انتخاب کنید.','warn'));
+ let name='الگوی مشخصی با این ترکیب پیدا نشد',act='انتخاب‌ها را دوباره بررسی کنید، ECG دوازده‌لیدی بگیرید و با پزشک مشورت کنید.',lv='warn';
+ const set=(n,a,l)=>{name=n;act=a;lv=l},fast=rt>=2;
+ if(q===3)set('آسیستول (اگر لیدها وصل‌اند)','بیمار و لیدها را فوراً چک کنید؛ بی‌نبض: کد احیا و CPR. شوک ندارد.','bad');
+ else if(q===2)set('فیبریلاسیون بطنی (VF)','بیمار و نبض را چک کنید؛ کد احیا، CPR و دفیبریلاسیون فوری.','bad');
+ else if(q===1&&fast&&p!==1&&p!==2)set('تاکی‌کاردی با QRS پهن؛ تا خلاف آن ثابت نشده VT','نبض را فوراً چک کنید. بی‌نبض: CPR و شوک. نبض‌دار: کمک فوری و ECG.','bad');
+ else if(p===2)set('فلوتر دهلیزی','پایش فشار و علائم، اطلاع به پزشک؛ کنترل سرعت و ضدانعقاد طبق دستور.',fast?'bad':'warn');
+ else if(p===1)set(rg===0?'خط پایه‌ی لرزان با ریتم منظم؛ آرتیفکت یا بلوک همراه AF را بررسی کنید':'فیبریلاسیون دهلیزی (AF)'+(fast?' با پاسخ تند':rt===0?' کند':''),'پایش فشار و علائم سکته، اطلاع به پزشک.',fast?'bad':'warn');
+ else if(pr===3)set('بلوک درجه‌ی ۳ (کامل) محتمل','فوراً اطلاع دهید؛ آماده‌ی پیس‌میکر.','bad');
+ else if(pr===2)set('بلوک درجه‌ی ۲، موبیتز ۱','پایش علائم و فشار، اطلاع به پزشک، مرور داروها.','warn');
+ else if(p===3)set('بلوک درجه‌ی ۲ (موبیتز ۲ یا ۲ به ۱) محتمل','فوراً اطلاع دهید؛ آماده‌ی پیس‌میکر.','bad');
+ else if(p===4)set(rt===3?'تاکی‌کاردی فوق‌بطنی (SVT)':rt===0?'ریتم جانکشنال محتمل':'ریتم بدون P مشخص (احتمالاً جانکشنال)','علائم و فشار را پایش و به پزشک اطلاع دهید.',rt===3?'bad':'warn');
+ else if(p===0){const b=rt===0?'برادی‌کاردی سینوسی':rt===1?'ریتم سینوسی':rt===2?'تاکی‌کاردی سینوسی':'تاکی‌کاردی خیلی تند؛ SVT را هم در نظر بگیرید';
+  set(b+(pr===1?' با بلوک درجه‌ی ۱':'')+(rg>0?' با نامنظمی (آریتمی سینوسی یا ضربه‌ی زودرس)':''),'علت سرعت یا نظم غیرطبیعی را بررسی و علائم حیاتی را پایش کنید.',rt===1&&rg!==1&&rg!==2&&pr!==1&&q===0?'':'warn')}
+ const out=[card('ریتم: '+name,act,lv)];
+ if(q===1&&!fast)out.push(card('QRS پهن','بلوک شاخه‌ای یا ریتم بطنی؛ با نوار قبلی مقایسه کنید.','warn'));
+ if(q<2){if(st===1)out.push(card('ST بالا (محدب)','مشکوک به سکته‌ی قلبی (STEMI). درد سینه را بپرسید، ECG دوازده‌لیدی و فوراً اطلاع دهید.','bad'));
+  if(st===2)out.push(card('ST بالا (مقعر)','پریکاردیت ممکن است؛ سکته رد نمی‌شود. فوراً بررسی شود.','bad'));
+  if(st===3)out.push(card('ST پایین','مشکوک به ایسکمی؛ ECG دوازده‌لیدی، تروپونین طبق دستور.','bad'));
+  if(tw===1)out.push(card('T بلند و نوک‌تیز','هیپرکالمی یا مرحله‌ی اول سکته؛ پتاسیم را فوراً چک کنید.','bad'));
+  if(tw===2)out.push(card('T معکوس','ایسکمی یا فشار بر بطن؛ با نوار قبلی مقایسه کنید.','warn'));
+  if(tw===3)out.push(card('T صاف','هیپوکالمی را بررسی کنید.','warn'))}
+ out.push(card('یادآوری','همیشه اول بیمار را ارزیابی کنید. این نتیجه احتمالی است و تأیید پزشک لازم دارد.'));
+ res.append(...out);res.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>
